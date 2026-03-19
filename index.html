@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo León Reporta - Participación Ciudadana</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-geo-alt-fill me-2"></i>Nuevo León Reporta
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="como-funciona.html">Cómo Funciona</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contacto.html">Contacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-light btn-sm ms-2" href="registro.html">Registrarse</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Nuevo León Reporta</h1>
+                    <p class="lead mb-4">
+                        Tu voz cuenta para mejorar nuestra ciudad. Reporta problemas urbanos como baches, 
+                        luminarias dañadas, basura acumulada y más. Juntos construimos un Nuevo León mejor.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="registro.html" class="btn btn-primary btn-lg">
+                            <i class="bi bi-plus-circle me-2"></i>Reportar un Problema
+                        </a>
+                        <a href="como-funciona.html" class="btn btn-outline-light btn-lg">
+                            <i class="bi bi-info-circle me-2"></i>Cómo Funciona
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <i class="bi bi-building display-1 text-white opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas Rápidas -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="stat-card text-center p-4 bg-white rounded shadow-sm">
+                        <i class="bi bi-file-earmark-text display-4 text-primary mb-3"></i>
+                        <h3 class="fw-bold" id="stat-reportes">1,247</h3>
+                        <p class="text-muted mb-0">Reportes Registrados</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center p-4 bg-white rounded shadow-sm">
+                        <i class="bi bi-check-circle display-4 text-success mb-3"></i>
+                        <h3 class="fw-bold" id="stat-resueltos">892</h3>
+                        <p class="text-muted mb-0">Problemas Resueltos</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center p-4 bg-white rounded shadow-sm">
+                        <i class="bi bi-people display-4 text-info mb-3"></i>
+                        <h3 class="fw-bold" id="stat-usuarios">3,456</h3>
+                        <p class="text-muted mb-0">Ciudadanos Activos</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center p-4 bg-white rounded shadow-sm">
+                        <i class="bi bi-clock display-4 text-warning mb-3"></i>
+                        <h3 class="fw-bold" id="stat-tiempo">5.2</h3>
+                        <p class="text-muted mb-0">Días Promedio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categorías Populares -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Categorías de Reportes</h2>
+            <div class="row g-4">
+                <div class="col-md-4 col-lg-2">
+                    <div class="category-card text-center p-4 border rounded hover-shadow">
+                        <i class="bi bi-cone-striped display-4 text-danger mb-3"></i>
+                        <h5>Baches</h5>
+                        <span class="badge bg-primary">342</span>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="category-card text-center p-4 border rounded hover-shadow">
+                        <i class="bi bi-lightbulb display-4 text-warning mb-3"></i>
+                        <h5>Luminarias</h5>
+                        <span class="badge bg-primary">256</span>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="category-card text-center p-4 border rounded hover-shadow">
+                        <i class="bi bi-trash display-4 text-success mb-3"></i>
+                        <h5>Basura</h5>
+                        <span class="badge bg-primary">189</span>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="category-card text-center p-4 border rounded hover-shadow">
+                        <i class="bi bi-droplet display-4 text-info mb-3"></i>
+                        <h5>Fugas de Agua</h5>
+                        <span class="badge bg-primary">145</span>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="category-card text-center p-4 border rounded hover-shadow">
+                        <i class="bi bi-cone display-4 text-secondary mb-3"></i>
+                        <h5>Obras</h5>
+                        <span class="badge bg-primary">98</span>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-2">
+                    <div class="category-card text-center p-4 border rounded hover-shadow">
+                        <i class="bi bi-traffic-light display-4 text-dark mb-3"></i>
+                        <h5>Semáforos</h5>
+                        <span class="badge bg-primary">76</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa Preview -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Mapa de Reportes</h2>
+                    <p class="lead">
+                        Visualiza todos los reportes en tiempo real. Filtra por categoría, 
+                        estado o fecha para encontrar información relevante.
+                    </p>
+                    <ul class="list-unstyled mt-4">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Reportes actualizados en tiempo real</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Filtrado por categoría y ubicación</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Seguimiento del estado de cada reporte</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary mt-3">
+                        <i class="bi bi-map me-2"></i>Ver Mapa Completo
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="map-placeholder bg-white border rounded p-5 text-center">
+                        <i class="bi bi-map display-1 text-primary mb-3"></i>
+                        <p class="text-muted">Mapa Interactivo de Reportes</p>
+                        <div class="mt-3">
+                            <span class="badge bg-danger me-2">Pendiente</span>
+                            <span class="badge bg-warning me-2">En Proceso</span>
+                            <span class="badge bg-success">Resuelto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Últimos Reportes -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Últimos Reportes</h2>
+            <div class="row g-4" id="ultimos-reportes">
+                <!-- Reporte 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-danger">Pendiente</span>
+                                <small class="text-muted">Hace 2 horas</small>
+                            </div>
+                            <h5 class="card-title">Bache en Av. Universidad</h5>
+                            <p class="card-text text-muted">
+                                <i class="bi bi-geo-alt me-1"></i>San Nicolás de los Garza
+                            </p>
+                            <p class="card-text">Bache de aproximadamente 1 metro de diámetro en el carril derecho.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="bi bi-person me-1"></i>Juan Pérez</span>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reporte 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-warning">En Proceso</span>
+                                <small class="text-muted">Hace 5 horas</small>
+                            </div>
+                            <h5 class="card-title">Luminaria apagada</h5>
+                            <p class="card-text text-muted">
+                                <i class="bi bi-geo-alt me-1"></i>Monterrey Centro
+                            </p>
+                            <p class="card-text">Luminaria sin funcionar desde hace 3 días en la calle Zaragoza.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="bi bi-person me-1"></i>María García</span>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Reporte 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <span class="badge bg-success">Resuelto</span>
+                                <small class="text-muted">Hace 1 día</small>
+                            </div>
+                            <h5 class="card-title">Acumulación de basura</h5>
+                            <p class="card-text text-muted">
+                                <i class="bi bi-geo-alt me-1"></i>Guadalupe
+                            </p>
+                            <p class="card-text">Contenedores desbordados en la colonia Centro. Ya fue atendido.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted"><i class="bi bi-person me-1"></i>Carlos López</span>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-outline-primary">Ver todos los reportes</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-5 bg-primary text-white">
+        <div class="container text-center">
+            <h2 class="mb-4">¿Quieres reportar un problema?</h2>
+            <p class="lead mb-4">Regístrate gratis y comienza a hacer la diferencia en tu comunidad.</p>
+            <a href="registro.html" class="btn btn-light btn-lg me-3">Crear Cuenta</a>
+            <a href="como-funciona.html" class="btn btn-outline-light btn-lg">Más Información</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="bi bi-geo-alt-fill me-2"></i>Nuevo León Reporta</h5>
+                    <p class="small">Plataforma de participación ciudadana para mejorar nuestra ciudad.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="como-funciona.html" class="text-white-50">Cómo Funciona</a></li>
+                        <li><a href="contacto.html" class="text-white-50">Contacto</a></li>
+                        <li><a href="#" class="text-white-50">Privacidad</a></li>
+                        <li><a href="#" class="text-white-50">Términos</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contacto</h5>
+                    <p class="small text-white-50">
+                        <i class="bi bi-envelope me-2"></i>contacto@nuevoleonreporta.mx<br>
+                        <i class="bi bi-telephone me-2"></i>(81) 1234-5678
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center small text-white-50">
+                <p>&copy; 2026 Nuevo León Reporta. Todos los derechos reservados.</p>
+                <p class="mb-0">Proyecto de Programación Web - FIME UANL</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

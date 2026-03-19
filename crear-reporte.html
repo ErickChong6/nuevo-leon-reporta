@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Reporte - Nuevo León Reporta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-geo-alt-fill me-2"></i>Nuevo León Reporta
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="mis-reportes.html">Mis Reportes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo Funciona</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i>Juan Pérez
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="perfil.html">Mi Perfil</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="index.html">Cerrar Sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Crear Reporte Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Formulario -->
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Crear Nuevo Reporte</h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <form id="reporteForm" novalidate>
+                                <!-- Título -->
+                                <div class="mb-3">
+                                    <label for="titulo" class="form-label">Título del Reporte *</label>
+                                    <input type="text" class="form-control" id="titulo" name="titulo" required 
+                                           placeholder="Ej: Bache en Av. Universidad">
+                                    <div class="invalid-feedback">Por favor ingresa un título descriptivo.</div>
+                                </div>
+
+                                <!-- Categoría -->
+                                <div class="mb-3">
+                                    <label for="categoria" class="form-label">Categoría *</label>
+                                    <select class="form-select" id="categoria" name="categoria" required>
+                                        <option value="" selected disabled>Selecciona una categoría</option>
+                                        <option value="bache"><i class="bi bi-cone-striped"></i> Bache</option>
+                                        <option value="luminaria">Luminaria Dañada</option>
+                                        <option value="basura">Basura Acumulada</option>
+                                        <option value="fuga">Fuga de Agua</option>
+                                        <option value="obras">Obras Inconclusas</option>
+                                        <option value="semaforo">Semáforo Dañado</option>
+                                        <option value="otro">Otro</option>
+                                    </select>
+                                    <div class="invalid-feedback">Por favor selecciona una categoría.</div>
+                                </div>
+
+                                <!-- Ubicación -->
+                                <div class="mb-3">
+                                    <label for="ubicacion" class="form-label">Ubicación *</label>
+                                    <div class="input-group mb-2">
+                                        <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                                        <input type="text" class="form-control" id="ubicacion" name="ubicacion" required 
+                                               placeholder="Dirección completa">
+                                        <button class="btn btn-outline-secondary" type="button" id="btnUbicacionActual">
+                                            <i class="bi bi-crosshair"></i> Usar mi ubicación
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">Por favor ingresa la ubicación del problema.</div>
+                                    
+                                    <!-- Mapa placeholder -->
+                                    <div class="map-container bg-light border rounded p-3 text-center">
+                                        <i class="bi bi-map display-4 text-primary"></i>
+                                        <p class="text-muted mb-0">Mapa interactivo - Haz clic para seleccionar ubicación exacta</p>
+                                    </div>
+                                </div>
+
+                                <!-- Descripción -->
+                                <div class="mb-3">
+                                    <label for="descripcion" class="form-label">Descripción Detallada *</label>
+                                    <textarea class="form-control" id="descripcion" name="descripcion" rows="4" required
+                                              placeholder="Describe el problema con detalle..."></textarea>
+                                    <div class="invalid-feedback">Por favor describe el problema.</div>
+                                </div>
+
+                                <!-- Prioridad -->
+                                <div class="mb-3">
+                                    <label for="prioridad" class="form-label">Prioridad</label>
+                                    <select class="form-select" id="prioridad" name="prioridad">
+                                        <option value="baja">Baja - Puede esperar</option>
+                                        <option value="media" selected>Media - Atención normal</option>
+                                        <option value="alta">Alta - Requiere atención urgente</option>
+                                    </select>
+                                </div>
+
+                                <!-- Imagen -->
+                                <div class="mb-4">
+                                    <label for="imagen" class="form-label">Imagen del Problema *</label>
+                                    <div class="border border-dashed rounded p-4 text-center" id="dropZone">
+                                        <i class="bi bi-cloud-upload display-4 text-muted"></i>
+                                        <p class="mb-2">Arrastra una imagen aquí o haz clic para seleccionar</p>
+                                        <input type="file" class="form-control d-none" id="imagen" name="imagen" accept="image/*" required>
+                                        <button type="button" class="btn btn-outline-primary" onclick="document.getElementById('imagen').click()">
+                                            Seleccionar Archivo
+                                        </button>
+                                        <p class="small text-muted mt-2 mb-0">Formatos: JPG, PNG. Máximo 5MB</p>
+                                    </div>
+                                    <!-- Preview de imagen -->
+                                    <div id="imagenPreview" class="mt-3 d-none">
+                                        <img src="" alt="Preview" class="img-fluid rounded" style="max-height: 200px;">
+                                        <button type="button" class="btn btn-sm btn-danger mt-2" id="removeImagen">
+                                            <i class="bi bi-trash"></i> Eliminar
+                                        </button>
+                                    </div>
+                                    <div class="invalid-feedback">Por favor sube una imagen del problema.</div>
+                                </div>
+
+                                <!-- Botones -->
+                                <div class="d-flex gap-2 justify-content-between">
+                                    <a href="mis-reportes.html" class="btn btn-outline-secondary">
+                                        <i class="bi bi-x-circle me-2"></i>Cancelar
+                                    </a>
+                                    <div>
+                                        <button type="button" class="btn btn-outline-primary me-2" id="btnGuardarBorrador">
+                                            <i class="bi bi-save me-2"></i>Guardar Borrador
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="bi bi-send me-2"></i>Enviar Reporte
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Mensajes -->
+                                <div id="reporteSuccess" class="alert alert-success mt-3 d-none" role="alert">
+                                    <i class="bi bi-check-circle me-2"></i>¡Reporte enviado exitosamente!
+                                </div>
+                                <div id="reporteError" class="alert alert-danger mt-3 d-none" role="alert">
+                                    <i class="bi bi-exclamation-circle me-2"></i>Error al enviar el reporte. Intenta nuevamente.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="card shadow mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="bi bi-info-circle me-2"></i>Consejos</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Sé específico en la descripción</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Incluye fotos claras</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Indica la ubicación exacta</li>
+                                <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Menciona si es una zona de alto tráfico</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>No incluyas datos personales en la descripción</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card shadow">
+                        <div class="card-header bg-secondary text-white">
+                            <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Tiempos de Respuesta</h5>
+                        </div>
+                        <div class="card-body">
+                            <p class="small text-muted mb-2">Tiempo estimado de atención:</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    Prioridad Alta
+                                    <span class="badge bg-danger">24-48 hrs</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    Prioridad Media
+                                    <span class="badge bg-warning">3-5 días</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                    Prioridad Baja
+                                    <span class="badge bg-info">1-2 semanas</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Nuevo León Reporta - Proyecto de Programación Web</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

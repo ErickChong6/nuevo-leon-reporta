@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear Cuenta - Nuevo León Reporta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-geo-alt-fill me-2"></i>Nuevo León Reporta
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="como-funciona.html">Cómo Funciona</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item"><a class="nav-link" href="login.html">Iniciar Sesión</a></li>
+                    <li class="nav-item"><a class="btn btn-light btn-sm ms-2 active" href="registro.html">Registrarse</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Registro Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <i class="bi bi-person-plus display-1 text-primary"></i>
+                                <h2 class="mt-3">Crear Cuenta</h2>
+                                <p class="text-muted">Únete a la comunidad de ciudadanos activos</p>
+                            </div>
+
+                            <form id="registroForm" novalidate>
+                                <!-- Nombre Completo -->
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre Completo *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                                        <input type="text" class="form-control" id="nombre" name="nombre" required 
+                                               placeholder="Tu nombre completo" minlength="3">
+                                    </div>
+                                    <div class="invalid-feedback">Por favor ingresa tu nombre completo (mínimo 3 caracteres).</div>
+                                </div>
+
+                                <!-- Correo Electrónico -->
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Correo Electrónico *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                        <input type="email" class="form-control" id="email" name="email" required 
+                                               placeholder="tu@email.com">
+                                    </div>
+                                    <div class="invalid-feedback">Por favor ingresa un correo electrónico válido.</div>
+                                </div>
+
+                                <!-- Teléfono -->
+                                <div class="mb-3">
+                                    <label for="telefono" class="form-label">Teléfono (Opcional)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                                        <input type="tel" class="form-control" id="telefono" name="telefono" 
+                                               placeholder="(81) 1234-5678">
+                                    </div>
+                                </div>
+
+                                <!-- Contraseña -->
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Contraseña *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                        <input type="password" class="form-control" id="password" name="password" required 
+                                               placeholder="Mínimo 8 caracteres" minlength="8">
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                                            <i class="bi bi-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">Mínimo 8 caracteres, incluye mayúsculas y números.</div>
+                                    <div class="invalid-feedback">La contraseña debe tener al menos 8 caracteres.</div>
+                                </div>
+
+                                <!-- Confirmar Contraseña -->
+                                <div class="mb-3">
+                                    <label for="confirmPassword" class="form-label">Confirmar Contraseña *</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                                        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" required 
+                                               placeholder="Repite tu contraseña">
+                                    </div>
+                                    <div class="invalid-feedback" id="passwordMatchError">Las contraseñas no coinciden.</div>
+                                </div>
+
+                                <!-- Indicador de fortaleza -->
+                                <div class="mb-3">
+                                    <label class="form-label">Fortaleza de la contraseña</label>
+                                    <div class="progress" style="height: 8px;">
+                                        <div class="progress-bar bg-danger" id="passwordStrength" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                    <small class="text-muted" id="passwordStrengthText">Ingresa una contraseña</small>
+                                </div>
+
+                                <!-- Términos y Condiciones -->
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="terminos" name="terminos" required>
+                                        <label class="form-check-label" for="terminos">
+                                            Acepto los <a href="#" data-bs-toggle="modal" data-bs-target="#terminosModal">términos y condiciones</a> *
+                                        </label>
+                                        <div class="invalid-feedback">Debes aceptar los términos y condiciones.</div>
+                                    </div>
+                                </div>
+
+                                <!-- Botón Submit -->
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="bi bi-person-plus me-2"></i>Crear Cuenta
+                                    </button>
+                                </div>
+
+                                <!-- Mensaje de éxito -->
+                                <div id="registroSuccess" class="alert alert-success mt-3 d-none" role="alert">
+                                    <i class="bi bi-check-circle me-2"></i>¡Cuenta creada exitosamente! Redirigiendo...
+                                </div>
+
+                                <!-- Mensaje de error -->
+                                <div id="registroError" class="alert alert-danger mt-3 d-none" role="alert">
+                                    <i class="bi bi-exclamation-circle me-2"></i>Error al crear la cuenta. Intenta nuevamente.
+                                </div>
+                            </form>
+
+                            <hr class="my-4">
+
+                            <div class="text-center">
+                                <p class="mb-0">
+                                    ¿Ya tienes cuenta? <a href="login.html" class="text-decoration-none fw-bold">Inicia sesión aquí</a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Términos y Condiciones -->
+    <div class="modal fade" id="terminosModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Términos y Condiciones</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>1. Uso de la Plataforma</h6>
+                    <p>Al registrarte en Nuevo León Reporta, aceptas usar la plataforma de manera responsable y veraz en la información proporcionada.</p>
+                    
+                    <h6>2. Responsabilidad del Usuario</h6>
+                    <p>El usuario es responsable de la veracidad de los reportes realizados. Reportes falsos o malintencionados pueden resultar en la suspensión de la cuenta.</p>
+                    
+                    <h6>3. Privacidad</h6>
+                    <p>Tus datos personales serán tratados de acuerdo con nuestra política de privacidad y la Ley de Protección de Datos Personales.</p>
+                    
+                    <h6>4. Propiedad Intelectual</h6>
+                    <p>Las imágenes y contenido subido por los usuarios para reportes pueden ser utilizadas por las autoridades correspondientes para fines de atención ciudadana.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="document.getElementById('terminos').checked = true">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2026 Nuevo León Reporta - Proyecto de Programación Web</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
